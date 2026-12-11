@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every real $\\alpha$ with $2<\\alpha<3$ and every pair of independent binary classical–quantum channels with uniform inputs, put $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$, $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$ and $L=\\log 2$.",
+      "id": "order-uniform-independent-inputs",
+      "lean_fragment": "∀ (alpha : ℝ), 2 < alpha → alpha < 3 →\n    ∀ (n1 n2 : ℕ) (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n      (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n      (∀ x, (s1 x).PosSemidef ∧ Matrix.trace (s1 x) = 1) →\n      (∀ x, (s2 x).PosSemidef ∧ Matrix.trace (s2 x) = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $B_1,B_2$ be complex Hilbert spaces of arbitrary finite dimension. For each $i\\in\\{1,2\\}$ and $x\\in\\{0,1\\}$, let $\\sigma_{i,x}$ be any positive semidefinite matrix of trace one on $B_i$. The inputs have joint state $\\rho_1\\otimes\\rho_2$. Apply CNOT to the two classical registers, with $Z=X_1\\oplus X_2$, and trace out $X_2$. The input states and the resulting marginal are\n$$\n\\rho_i=\\frac12\\sum_{x=0}^1 |x\\rangle\\langle x|\\otimes\\sigma_{i,x},\n\\qquad\n\\tau_{ZB_1B_2}=\\frac14\\sum_{z,x=0}^1 |z\\oplus x\\rangle\\langle z\\oplus x|\n \\otimes \\sigma_{1,z}\\otimes\\sigma_{2,x}.\n$$",
+      "id": "classical-quantum-states-and-xor",
+      "lean_fragment": "let xorStates (z : Fin 2) : Matrix (Fin n1 × Fin n2) (Fin n1 × Fin n2) ℂ :=\n        (1 / 2 : ℂ) • ((s1 z ⊗ₖ s2 0) + (s1 (z + 1) ⊗ₖ s2 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bipartite density matrix $\\omega_{CD}$ with marginal $\\omega_D=\\operatorname{Tr}_C\\omega_{CD}$, the conditional sandwiched Rényi entropy used here is\n$$\n\\widetilde H_\\alpha^\\downarrow(C\\mid D)_\\omega\n=\\frac{1}{1-\\alpha}\\log\\operatorname{Tr}\\!\\left(\n \\left[\\left(I_C\\otimes\\omega_D^{\\frac{1-\\alpha}{2\\alpha}}\\right)\n \\omega_{CD}\n \\left(I_C\\otimes\\omega_D^{\\frac{1-\\alpha}{2\\alpha}}\\right)\\right]^\\alpha\\right).\n$$\nMatrix powers are spectral. A negative power acts on the support and is zero on the kernel. All logarithms are natural.",
+      "id": "sandwiched-conditional-entropy",
+      "lean_fragment": "let entropy (ι : Type) [Fintype ι] [DecidableEq ι]\n          (states : Fin 2 → Matrix ι ι ℂ) : ℝ :=\n        let marginal := (1 / 2 : ℂ) • (states 0 + states 1)\n        let weight : Matrix ι ι ℂ := marginal ^ ((1 - alpha) / (2 * alpha))\n        let block (x : Fin 2) := weight * ((1 / 2 : ℂ) • states x) * weight\n        (1 / (1 - alpha)) *\n          Real.log (RCLike.re (Matrix.trace ((block 0) ^ alpha + (block 1) ^ alpha)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The binary Rényi entropy and binary convolution are\n$$\nh_\\alpha(p)=\\frac{\\log\\bigl(p^\\alpha+(1-p)^\\alpha\\bigr)}{1-\\alpha},\n\\qquad p\\ast q=p(1-q)+(1-p)q.\n$$\nHere $h_\\alpha^{-1}$ is the inverse of $h_\\alpha$ restricted to $[0,1/2]$, with domain $[0,\\log 2]$.",
+      "id": "binary-entropy-inverse-convolution",
+      "lean_fragment": "let h (p : ℝ) : ℝ := (1 / (1 - alpha)) * Real.log (p ^ alpha + (1 - p) ^ alpha)\n      let hinv := Function.invFunOn h (Set.Icc (0 : ℝ) (1 / 2))\n      let bconv (p q : ℝ) : ℝ := p * (1 - q) + (1 - p) * q\n      let L := Real.log 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "H_1+H_2\\le L\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le h_\\alpha\\!\\left(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\right),\\\\",
+      "id": "first-upper-bound",
+      "lean_fragment": "(H1 + H2 ≤ L → Hout ≤ h (bconv (hinv H1) (hinv H2))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L\\le H_1+H_2\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le H_1+H_2-L+\n h_\\alpha\\!\\left(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\right).",
+      "id": "second-upper-bound",
+      "lean_fragment": "(L ≤ H1 + H2 →\n        Hout ≤ H1 + H2 - L + h (bconv (hinv (L - H1)) (hinv (L - H2))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both implications apply when $H_1+H_2=L$. Hirche, Guan and Tomamichel identify binary symmetric channels and pure-state channels as the equality examples for the first and second branches, respectively.",
+      "id": "shared-boundary-and-scope",
+      "lean_fragment": "(H1 + H2 ≤ L → Hout ≤ h (bconv (hinv H1) (hinv H2))) ∧\n      (L ≤ H1 + H2 →\n        Hout ≤ H1 + H2 - L + h (bconv (hinv (L - H1)) (hinv (L - H2))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8c5419093339c10796b305cad165afd458c55d24",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition isolates the intermediate-order upper-bound clause, preserving both entropy regions, the shared boundary and all finite-dimensional binary classical–quantum input states.",
+      "credit": "Christoph Hirche, Xinyue Guan and Marco Tomamichel posed this quantum Rényi conjecture in their 2023 paper Chain Rules for Rényi Information Combining. They cite Christoph Hirche and David Reeb for the earlier order-one quantum conjecture and Christoph Hirche for the earlier classical Rényi bounds.",
+      "motivation": "Information combining asks how the conditional entropy of the XOR of independent binary inputs depends on the entropies of the individual channels. Allowing quantum side information leads to a conjectured pair of sharp bounds throughout the orders strictly between two and three.",
+      "statement": "For every real $\\alpha$ with $2<\\alpha<3$ and every pair of independent binary classical–quantum channels with uniform inputs, put $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$, $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$ and $L=\\log 2$. The upper-bound clause of Conjecture V.5 asserts that both of the following implications hold.\n\n$$\n\\begin{aligned}\nH_1+H_2\\le L\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le h_\\alpha\\!\\left(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\right),\\\\\nL\\le H_1+H_2\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le H_1+H_2-L+\n h_\\alpha\\!\\left(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\right).\n\\end{aligned}\n$$\n\nBoth implications apply when $H_1+H_2=L$. Hirche, Guan and Tomamichel identify binary symmetric channels and pure-state channels as the equality examples for the first and second branches, respectively.",
+      "title": "The quantum Rényi information-combining upper bound between orders two and three"
+    },
+    "zh": {
+      "contribution": "本命题单独登记原猜想的中间阶数上界子问，完整保留两个熵范围及共同边界，涵盖任意有限维二元经典量子输入信道。",
+      "credit": "Christoph Hirche、Xinyue Guan 和 Marco Tomamichel 于二〇二三年的论文《Rényi 信息合并的链式法则》中提出此猜想。原作者引用 Christoph Hirche 与 David Reeb 的一阶量子猜想，以及 Christoph Hirche 的经典 Rényi 信息合并界。",
+      "motivation": "信息合并研究两路独立二元输入异或后的条件熵如何由各输入信道的条件熵控制。引入量子侧信息后，原作者提出在二阶与三阶之间的每个阶数均成立的两分支最优上界猜想。",
+      "statement": "任取实数 $\\alpha$ 满足 $2<\\alpha<3$，以及一对独立的、输入均匀分布的二元经典–量子信道。记 $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$、$H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$ 和 $L=\\log 2$。猜想 V.5 的上界子问断言以下两个蕴涵均成立。\n\n$$\n\\begin{aligned}\nH_1+H_2\\le L\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le h_\\alpha\\!\\left(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\right),\\\\\nL\\le H_1+H_2\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le H_1+H_2-L+\n h_\\alpha\\!\\left(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\right).\n\\end{aligned}\n$$\n\n当 $H_1+H_2=L$ 时，两个蕴涵同时适用。Hirche、Guan 和 Tomamichel 分别给出二元对称信道与纯态信道作为第一和第二分支可取等号的例子。",
+      "title": "二阶与三阶之间的量子 Rényi 信息合并上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-041754-F8E1-IntermediateOrderQuantumRenyiInformationCombiningUpperBound",
+  "review_scope": {
+    "boundary_cases": "Both guards are inclusive at the entropy sum equal to the logarithm of two. Their right sides coincide there by commutativity of convolution. Singular density matrices are included using support powers. The original order-two and order-three equality statements are separately located in the paper.",
+    "correspondence": {
+      "conclusion": "The two weakly guarded upper bounds use the original binary convolution expression and its reflected counterpart, respectively. Both retain the inequality direction, entropy sum thresholds, reflected deficits and additive correction in the source.",
+      "correspondence": "The classical blocks of the input state and XOR marginal have weights one half and the specified quarter weights. The target computes the full sandwiched conditional entropy by taking spectral powers of the separate blocks and summing their traces. The scalar inverse uses the increasing binary entropy branch.",
+      "definitions": "Equation Four dot One on page four gives the down-arrow sandwiched conditional entropy. Equations Five dot One through Five dot Six on page five fix the independent uniform binary input states and controlled NOT output. The binary entropy and convolution follow the notation of page two and the conjecture.",
+      "hypotheses": "For each strictly intermediate real order, the theorem must cover all pairs of arbitrary finite quantum side-information dimensions and all positive semidefinite unit-trace conditional matrices. The product structure and uniformly weighted classical bit are represented directly.",
+      "reviewer": "site-review-XIcxtIr59izYvKOphBg4McYxtjX9H4ba9gYEzbhk5SM",
+      "scope": "The frozen proposition is the explicit strict intermediate-order upper-bound clause for the down-arrow sandwiched quantum conditional entropy. The endpoint order-three equality has a distinct registered question and fixed team declaration. The two entropy regions form a single clause, linked by the original symmetry lemma.",
+      "source_statement": "PDF page seven of the fixed first arXiv version, Conjecture Five dot Five and the first sentence after equation Five dot Fifteen, explicitly reverse the two displayed inequalities throughout the interval between orders two and three and assign equality to the endpoints."
+    },
+    "dependencies": "The target imports Mathlib and uses finite complex matrices, positive semidefiniteness, Kronecker products, matrix real powers, trace, real logarithms and the inverse on a closed interval. Its definitions are internal. The correspondence is checked against the frozen text and source; elaboration and proof verification belong to the pinned server environment.",
+    "domains": "The side dimensions are arbitrary finite complex spaces, and trace one makes a zero-dimensional choice inadmissible. The classical bit has two values. The order is strictly between two and three. The binary inverse is evaluated inside the closed entropy range because the input systems are classical bits with quantum side information.",
+    "nonvacuity": "Identical conditional states on a one-dimensional side space give the maximum bit entropy, whereas two orthogonal pure conditional states give zero. Pairing these choices realizes the lower region, upper region and shared boundary, respectively.",
+    "preparer": "site-publication-8c5419093339c10796b305cad165afd458c55d24",
+    "reviewer": "site-review-XIcxtIr59izYvKOphBg4McYxtjX9H4ba9gYEzbhk5SM",
+    "source_sha256": "4897222eca952e8e46f255c4663c91e8cc00e2149200252e99acb1bd57fa4e39",
+    "target_digest": "05f234428af96dd2b648772f93b99582efc5befc59d76273b8fc6336182f8cc2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Christoph Hirche",
+      "Xinyue Guan",
+      "Marco Tomamichel"
+    ],
+    "locator": "PDF page 7, Section Five, subsection B, Conjecture Five dot 5, first sentence after equation Five dot 15. The entropy is defined on page 4 in equation Four dot 1. The input and output states are specified on page 5 in equations Five dot 1 through Five dot 6.",
+    "path": "README.md",
+    "prior_credit": "Hirche, Guan and Tomamichel posed the intermediate-order quantum bound. They credit Hirche and Reeb for the earlier quantum conjectures at order one and cite Christoph Hirche for the classical Rényi bounds.",
+    "revision": "8c5419093339c10796b305cad165afd458c55d24",
+    "sha256": "4897222eca952e8e46f255c4663c91e8cc00e2149200252e99acb1bd57fa4e39"
+  },
+  "source_digest": "4897222eca952e8e46f255c4663c91e8cc00e2149200252e99acb1bd57fa4e39",
+  "sources": {
+    "README.md": {
+      "sha256": "4897222eca952e8e46f255c4663c91e8cc00e2149200252e99acb1bd57fa4e39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Kronecker MatrixOrder Matrix.Norms.L2Operator ComplexOrder\n\ndef wishpool_target_prop : Prop :=\n  ∀ (alpha : ℝ), 2 < alpha → alpha < 3 →\n    ∀ (n1 n2 : ℕ) (s1 : Fin 2 → Matrix (Fin n1) (Fin n1) ℂ)\n      (s2 : Fin 2 → Matrix (Fin n2) (Fin n2) ℂ),\n      (∀ x, (s1 x).PosSemidef ∧ Matrix.trace (s1 x) = 1) →\n      (∀ x, (s2 x).PosSemidef ∧ Matrix.trace (s2 x) = 1) →\n      let entropy (ι : Type) [Fintype ι] [DecidableEq ι]\n          (states : Fin 2 → Matrix ι ι ℂ) : ℝ :=\n        let marginal := (1 / 2 : ℂ) • (states 0 + states 1)\n        let weight : Matrix ι ι ℂ := marginal ^ ((1 - alpha) / (2 * alpha))\n        let block (x : Fin 2) := weight * ((1 / 2 : ℂ) • states x) * weight\n        (1 / (1 - alpha)) *\n          Real.log (RCLike.re (Matrix.trace ((block 0) ^ alpha + (block 1) ^ alpha)))\n      let xorStates (z : Fin 2) : Matrix (Fin n1 × Fin n2) (Fin n1 × Fin n2) ℂ :=\n        (1 / 2 : ℂ) • ((s1 z ⊗ₖ s2 0) + (s1 (z + 1) ⊗ₖ s2 1))\n      let H1 := entropy (Fin n1) s1\n      let H2 := entropy (Fin n2) s2\n      let Hout := entropy (Fin n1 × Fin n2) xorStates\n      let h (p : ℝ) : ℝ := (1 / (1 - alpha)) * Real.log (p ^ alpha + (1 - p) ^ alpha)\n      let hinv := Function.invFunOn h (Set.Icc (0 : ℝ) (1 / 2))\n      let bconv (p q : ℝ) : ℝ := p * (1 - q) + (1 - p) * q\n      let L := Real.log 2\n      (H1 + H2 ≤ L → Hout ≤ h (bconv (hinv H1) (hinv H2))) ∧\n      (L ≤ H1 + H2 →\n        Hout ≤ H1 + H2 - L + h (bconv (hinv (L - H1)) (hinv (L - H2))))\n",
+    "state": "preparing",
+    "target_digest": "05f234428af96dd2b648772f93b99582efc5befc59d76273b8fc6336182f8cc2"
+  },
+  "target_id": "proposition"
+}
