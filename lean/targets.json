@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-041754-F8E1-IntermediateOrderQuantumRenyiInformationCombiningUpperBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every real $\\alpha$ with $2<\\alpha<3$ and every pair of independent binary classical–quantum channels with uniform inputs, put $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$, $H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$ and $L=\\log 2$. The upper-bound clause of Conjecture V.5 asserts that both of the following implications hold.\n\n$$\n\\begin{aligned}\nH_1+H_2\\le L\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le h_\\alpha\\!\\left(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\right),\\\\\nL\\le H_1+H_2\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le H_1+H_2-L+\n h_\\alpha\\!\\left(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\right).\n\\end{aligned}\n$$\n\nBoth implications apply when $H_1+H_2=L$. Hirche, Guan and Tomamichel identify binary symmetric channels and pure-state channels as the equality examples for the first and second branches, respectively.",
+          "title": "The quantum Rényi information-combining upper bound between orders two and three",
+          "value": "This clause asks whether two explicit sharp channel bounds control the sandwiched conditional Rényi entropy of the XOR for every intermediate order and arbitrary finite-dimensional quantum side information."
+        },
+        "zh": {
+          "statement": "任取实数 $\\alpha$ 满足 $2<\\alpha<3$，以及一对独立的、输入均匀分布的二元经典–量子信道。记 $H_i=\\widetilde H_\\alpha^\\downarrow(X_i\\mid B_i)_{\\rho_i}$、$H_{\\mathrm{out}}=\\widetilde H_\\alpha^\\downarrow(Z\\mid B_1B_2)_\\tau$ 和 $L=\\log 2$。猜想 V.5 的上界子问断言以下两个蕴涵均成立。\n\n$$\n\\begin{aligned}\nH_1+H_2\\le L\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le h_\\alpha\\!\\left(h_\\alpha^{-1}(H_1)\\ast h_\\alpha^{-1}(H_2)\\right),\\\\\nL\\le H_1+H_2\\quad &\\Longrightarrow\\quad\n H_{\\mathrm{out}}\\le H_1+H_2-L+\n h_\\alpha\\!\\left(h_\\alpha^{-1}(L-H_1)\\ast h_\\alpha^{-1}(L-H_2)\\right).\n\\end{aligned}\n$$\n\n当 $H_1+H_2=L$ 时，两个蕴涵同时适用。Hirche、Guan 和 Tomamichel 分别给出二元对称信道与纯态信道作为第一和第二分支可取等号的例子。",
+          "title": "二阶与三阶之间的量子 Rényi 信息合并上界",
+          "value": "这个子问要求确定，在二阶与三阶之间的每个阶数，对任意有限维量子侧信息，异或输出的下箭头型夹心条件 Rényi 熵是否都满足这两条可达到的显式上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Christoph Hirche",
+          "Xinyue Guan",
+          "Marco Tomamichel"
+        ],
+        "locator": "PDF page 7, Section Five, subsection B, Conjecture Five dot 5, first sentence after equation Five dot 15. The entropy is defined on page 4 in equation Four dot 1. The input and output states are specified on page 5 in equations Five dot 1 through Five dot 6.",
+        "path": "README.md",
+        "prior_credit": "Hirche, Guan and Tomamichel posed the intermediate-order quantum bound. They credit Hirche and Reeb for the earlier quantum conjectures at order one and cite Christoph Hirche for the classical Rényi bounds.",
+        "revision": "8c5419093339c10796b305cad165afd458c55d24",
+        "sha256": "4897222eca952e8e46f255c4663c91e8cc00e2149200252e99acb1bd57fa4e39"
+      },
+      "state": "preparing",
+      "target_digest": "05f234428af96dd2b648772f93b99582efc5befc59d76273b8fc6336182f8cc2"
+    }
+  }
 }
