@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The orders two and three are expressly assigned equality by the original conjecture. Zero-dimensional side spaces cannot satisfy the trace-one assumptions, while all positive finite dimensions are included.",
+      "clause": "order-uniform-independent-inputs",
+      "conclusion": "The quantified inputs determine the two entropies and their combined entropy, to which both guarded upper bounds subsequently apply.",
+      "definitions": "Section Five of the paper defines both inputs as uniformly weighted binary classical–quantum states. Each state family maps the two bit values to complex square matrices of its own dimension.",
+      "dependencies": "The target needs only finite matrices over the complex numbers and Mathlib positivity and trace. The source condition is expressed directly in its quantifiers and hypotheses.",
+      "hypotheses": "The strict inequalities on the order separate the intermediate clause from the endpoint equalities. Each of the four conditional states is required to be positive semidefinite and trace one, exactly the density matrix condition.",
+      "nonvacuity": "Every intermediate real order admits, for instance, one-dimensional side systems with both conditional states equal to the unit scalar density matrix. Higher-dimensional distinguishable and singular states are also admissible.",
+      "quantifiers": "The source takes every real order strictly between two and three and all pairs of binary classical–quantum channels. Lean universally binds the order, both dimensions and the two state families.",
+      "scope_and_credit": "Hirche, Guan and Tomamichel posed the intermediate-order clause on PDF page seven in 2023. Their preceding classical and order-one quantum sources do not supply the general intermediate-order quantum claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Perfectly distinguishable, identical and noncommuting conditional states remain allowed. The tensor product uses the two dimensions independently and does not assume they are equal.",
+      "clause": "classical-quantum-states-and-xor",
+      "conclusion": "For output bit zero the two products use the equal input pairs, and for output bit one they use the unequal input pairs. Addition of one in the two-element finite index implements exactly the required XOR.",
+      "definitions": "Equations Five dot Three and Five dot Six give the two uniform input blocks and the controlled NOT state. Summing over the second bit gives a quarter-weighted sum of two tensor products for each output bit. Lean uses twice that block as the normalized conditional XOR state.",
+      "dependencies": "The encoding uses the Kronecker product, finite bit addition and scalar multiplication. The entropy definition supplies the further one-half factor needed to recover the actual partial-trace blocks.",
+      "hypotheses": "The input families are positive semidefinite with trace one. Each tensor product also has those properties and an average of two such products is a density matrix, so the output is a valid uniformly weighted classical–quantum state.",
+      "nonvacuity": "Choosing dimension one with all scalar conditional states equal to one gives normalized output states equal to one. Choosing orthogonal rank-one matrices gives a perfectly distinguishable channel.",
+      "quantifiers": "For each pair of finite side spaces and each admissible four-matrix input, the combined state is formed from the two entire binary state families.",
+      "scope_and_credit": "The source states are specified by Hirche, Guan and Tomamichel on PDF page five, equations Five dot One through Five dot Six. The target retains the XOR marginal of the controlled NOT operation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order differs from one, and both singular and nonsingular marginals are permitted. The spectral convention assigns zero on the zero eigenspace for a strictly negative real exponent.",
+      "clause": "sandwiched-conditional-entropy",
+      "conclusion": "The trace is real and positive for normalized states. Its real part in Lean gives the same scalar trace, and the same natural logarithm and prefactor yield the source entropy.",
+      "definitions": "Equation Four dot One is the down-arrow sandwiched conditional Rényi entropy. The marginal is the mean of the two states. Each weighted diagonal block is sandwiched by the marginal to the power one minus the order divided by twice the order. Taking the power of each block and adding their traces equals the trace of the full block-diagonal power.",
+      "dependencies": "The scoped Mathlib matrix real powers encode spectral functional calculus, complex trace and real logarithm. The block reduction uses the classical register being diagonal and works without commutativity of the conditional matrices.",
+      "hypotheses": "Positive semidefinite unit-trace input states give a positive semidefinite marginal. Each conditional state is supported on its marginal support. The spectral negative power on that support is therefore the intended generalized inverse convention.",
+      "nonvacuity": "For identical conditional states the construction yields the entropy of a uniform bit, and orthogonal conditional states yield zero. Both types of input satisfy all density hypotheses.",
+      "quantifiers": "The same entropy construction is instantiated for each of the two input families and the normalized XOR output family, at the universally quantified order.",
+      "scope_and_credit": "Equation Four dot One, PDF page four, fixes the entropy in the original paper. The Petz up-arrow entropy and the transformed complementary channel concern other expressions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inverse maps zero to zero and the logarithm of two to one half. The powers at probability zero are positive-order powers, and both endpoints belong to the closed branch.",
+      "clause": "binary-entropy-inverse-convolution",
+      "conclusion": "The totalized inverse in Lean agrees with the unique restricted inverse for all entropy arguments used here. The convolution remains a valid probability in the same half interval.",
+      "definitions": "The binary Rényi entropy is the natural logarithm of the sum of the two probabilities raised to the order, divided by one minus the order. Binary convolution is the sum of the two products for unequal input bits. The inverse is restricted to the closed increasing probability branch from zero to one half.",
+      "dependencies": "The definitions use real powers, Real.log and Function.invFunOn on the closed interval. For a classical–quantum state, domination by the identity tensor its marginal gives nonnegative conditional entropy, and discarding side information gives the upper bound by the entropy of the uniform bit.",
+      "hypotheses": "At every order strictly between two and three, the binary entropy is continuous and strictly increasing on that branch, with values from zero to the logarithm of two. A uniform classical bit conditioned on quantum information has sandwiched conditional entropy between these values.",
+      "nonvacuity": "The input entropy range is genuine: perfect classical distinguishability and identical conditional states realize its endpoints. A binary symmetric channel realizes intermediate values of the binary entropy.",
+      "quantifiers": "The scalar functions are defined at the same real order as the channel entropies and evaluated at the input entropies or their complements within the binary entropy range.",
+      "scope_and_credit": "The original paper identifies the binary entropy in the passage before Theorem One dot One on PDF page two and uses these scalar functions in equation Five dot Fifteen. The classical bound is credited there to Christoph Hirche.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard includes equality of the sum with the logarithm of two, as in the original first case. It also includes the zero-entropy extreme.",
+      "clause": "first-upper-bound",
+      "conclusion": "The source sentence after equation Five dot Fifteen reverses the lower-bound inequality on the intermediate interval. The Lean conclusion accordingly places the combined entropy at most the first binary convolution expression.",
+      "definitions": "The first branch of equation Five dot Fifteen evaluates the binary entropy of the convolution of the two inverse binary entropies. All three entropies in the target refer to the down-arrow sandwiched definition.",
+      "dependencies": "The construction depends on the same input and output entropy definitions, the restricted inverse and the binary convolution already matched to the paper.",
+      "hypotheses": "The first guard is a weak inequality in exactly the source direction. Uniformity, independence, positivity and normalization are supplied by the outer quantifiers and hypotheses.",
+      "nonvacuity": "Two channels with orthogonal conditional states have both input entropies zero, so this guard can hold with strict inequality for every intermediate order.",
+      "quantifiers": "Every specified order and pair of admissible channels is covered whenever the sum of the two input entropies is at most the logarithm of two.",
+      "scope_and_credit": "This is the low-entropy branch of the intermediate-order clause of Hirche, Guan and Tomamichel’s Conjecture Five dot Five. Their following sentence identifies binary symmetric channels as the associated tightness examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equality of the entropy sum with the split point the deficits exchange the two inputs, the additive offset vanishes, and commutativity of the binary convolution makes the two right sides agree.",
+      "clause": "second-upper-bound",
+      "conclusion": "The reversal sentence requires an upper bound for the strict intermediate interval. Lean retains the complete offset and reflected binary convolution and compares the combined entropy to that expression with the weak upper-bound relation.",
+      "definitions": "The reflected branch takes each deficit from the logarithm of two as the inverse-entropy argument. It adds the sum of the two original entropies minus the logarithm of two to the resulting binary entropy.",
+      "dependencies": "The upper branch uses the same entropy and scalar functions as the lower-entropy branch. The source symmetry Lemma Five dot Two explains why the reflected form belongs to the same conjecture.",
+      "hypotheses": "The second guard is weak and in the same direction as the second branch in the source. The two deficits are valid inverse entropy arguments because the conditional entropies lie in the binary range.",
+      "nonvacuity": "Two channels with identical conditional states have both input entropies equal to the logarithm of two, and thus satisfy the second guard strictly for every intermediate order.",
+      "quantifiers": "For the same universally quantified order and channel pair, the second implication is required wherever the entropy sum is at least the logarithm of two.",
+      "scope_and_credit": "This is the high-entropy branch of the same original conjecture. The paper identifies pure-state channels as the corresponding tightness examples, and the universal bound is the open assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One perfectly distinguishable channel and one uninformative channel have entropy sum equal to the logarithm of two, so the shared boundary is meaningful and included.",
+      "clause": "shared-boundary-and-scope",
+      "conclusion": "The conjunction covers the requested upper bounds in both entropy regions. The paper’s following conditional tightness sentence describes the binary symmetric and pure-state equality examples, which the README retains as context for the inequalities.",
+      "definitions": "At the shared boundary the deficits from the logarithm of two are the other input entropy. The additive offset is zero and the binary convolution is symmetric in its two arguments.",
+      "dependencies": "The equality of the two expressions on the shared boundary uses only the shared scalar definitions and elementary symmetry of convolution. Lemma Five dot Two in the paper relates the two regions more generally.",
+      "hypotheses": "The shared equality boundary triggers both weak conditions. No assumption of equal channels, classical side information, full rank, or fixed dimension is introduced.",
+      "nonvacuity": "The two distinct entropy extremes, and their combination on the shared boundary, show that each guard has admissible input witnesses and that neither implication is made vacuous by incompatible assumptions.",
+      "quantifiers": "Both guarded implications are conjuncts for the very same order and input pair. This preserves the full piecewise statement under its two inclusive case conditions.",
+      "scope_and_credit": "The original source explicitly states the intermediate inequality and the separate endpoint equality claims. The fixed team result at order three addresses that related endpoint, while the strict intermediate interval remains the independent question here.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aeadcae06002a5bb04e277e7b84d84602ab0d06d38d126faac0a2e86939bc28d",
+  "repository": "lean4human/L4H-20261211-041754-F8E1-IntermediateOrderQuantumRenyiInformationCombiningUpperBound",
+  "reviewer_operation": "site-review-XIcxtIr59izYvKOphBg4McYxtjX9H4ba9gYEzbhk5SM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently checked page seven of the fixed first version of Chain Rules for Rényi Information Combining, including the entire displayed BSC-PSC bound and the sentence that reverses its direction between orders two and three. I checked its entropy definition on page four, the uniform classical–quantum channel states and controlled NOT on page five, and the symmetry lemma on page six. The frozen statement and both decoded translations preserve the strict interval, the arbitrary channel pairs, both weak guards, the inverse branch, the two exact right sides and the shared boundary. The two endpoint equalities, complementary output and separate binary erasure channel conjecture have their own source scopes. The conditional sharpness sentence is recorded as context for the two upper bounds. The registered source and attribution identify the original three proposers, and the fixed team theorem addresses the order-three endpoint alone.",
+  "source_digest": "4897222eca952e8e46f255c4663c91e8cc00e2149200252e99acb1bd57fa4e39",
+  "target_id": "proposition"
+}
