@@ -24,6 +24,30 @@
           "value": "这个子问要求确定，在二阶与三阶之间的每个阶数，对任意有限维量子侧信息，异或输出的下箭头型夹心条件 Rényi 熵是否都满足这两条可达到的显式上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Both guards are inclusive at the entropy sum equal to the logarithm of two. Their right sides coincide there by commutativity of convolution. Singular density matrices are included using support powers. The original order-two and order-three equality statements are separately located in the paper.",
+        "correspondence": {
+          "conclusion": "The two weakly guarded upper bounds use the original binary convolution expression and its reflected counterpart, respectively. Both retain the inequality direction, entropy sum thresholds, reflected deficits and additive correction in the source.",
+          "correspondence": "The classical blocks of the input state and XOR marginal have weights one half and the specified quarter weights. The target computes the full sandwiched conditional entropy by taking spectral powers of the separate blocks and summing their traces. The scalar inverse uses the increasing binary entropy branch.",
+          "definitions": "Equation Four dot One on page four gives the down-arrow sandwiched conditional entropy. Equations Five dot One through Five dot Six on page five fix the independent uniform binary input states and controlled NOT output. The binary entropy and convolution follow the notation of page two and the conjecture.",
+          "hypotheses": "For each strictly intermediate real order, the theorem must cover all pairs of arbitrary finite quantum side-information dimensions and all positive semidefinite unit-trace conditional matrices. The product structure and uniformly weighted classical bit are represented directly.",
+          "reviewer": "site-review-XIcxtIr59izYvKOphBg4McYxtjX9H4ba9gYEzbhk5SM",
+          "scope": "The frozen proposition is the explicit strict intermediate-order upper-bound clause for the down-arrow sandwiched quantum conditional entropy. The endpoint order-three equality has a distinct registered question and fixed team declaration. The two entropy regions form a single clause, linked by the original symmetry lemma.",
+          "source_statement": "PDF page seven of the fixed first arXiv version, Conjecture Five dot Five and the first sentence after equation Five dot Fifteen, explicitly reverse the two displayed inequalities throughout the interval between orders two and three and assign equality to the endpoints."
+        },
+        "dependencies": "The target imports Mathlib and uses finite complex matrices, positive semidefiniteness, Kronecker products, matrix real powers, trace, real logarithms and the inverse on a closed interval. Its definitions are internal. The correspondence is checked against the frozen text and source; elaboration and proof verification belong to the pinned server environment.",
+        "domains": "The side dimensions are arbitrary finite complex spaces, and trace one makes a zero-dimensional choice inadmissible. The classical bit has two values. The order is strictly between two and three. The binary inverse is evaluated inside the closed entropy range because the input systems are classical bits with quantum side information.",
+        "evidence": {
+          "audit_sha256": "319df08c55e36cc0ebb4255c6bf5c40aa61e6e0a4dd41ae5cd2ad0538ba91deb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aeadcae06002a5bb04e277e7b84d84602ab0d06d38d126faac0a2e86939bc28d"
+        },
+        "nonvacuity": "Identical conditional states on a one-dimensional side space give the maximum bit entropy, whereas two orthogonal pure conditional states give zero. Pairing these choices realizes the lower region, upper region and shared boundary, respectively.",
+        "preparer": "site-publication-8c5419093339c10796b305cad165afd458c55d24",
+        "reviewer": "site-review-XIcxtIr59izYvKOphBg4McYxtjX9H4ba9gYEzbhk5SM",
+        "source_sha256": "4897222eca952e8e46f255c4663c91e8cc00e2149200252e99acb1bd57fa4e39",
+        "target_digest": "05f234428af96dd2b648772f93b99582efc5befc59d76273b8fc6336182f8cc2"
+      },
       "source": {
         "authors": [
           "Christoph Hirche",
@@ -36,7 +60,7 @@
         "revision": "8c5419093339c10796b305cad165afd458c55d24",
         "sha256": "4897222eca952e8e46f255c4663c91e8cc00e2149200252e99acb1bd57fa4e39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "05f234428af96dd2b648772f93b99582efc5befc59d76273b8fc6336182f8cc2"
     }
   }
